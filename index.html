@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b8273" />
+<meta name="description" content="Chego Já, da Ave Labs: controle digital de entrada e saída escolar. Apresentação do MVP." />
+<title>Chego Já — Apresentação do MVP</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg" />
+<style>
+  :root {
+    --marca: #0b8273; --marca-clara: #0f9f8a; --marca-escura: #0c675d; --marca-fundo: #effcf9;
+    --chegada: #f5b83d; --chegada-escura: #b7791f;
+    --tinta: #0f1c2e; --texto: #334155; --suave: #64748b; --linha: #e2e8f0; --fundo: #f3f5f8;
+    --alerta: #b45309; --alerta-fundo: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--texto); background: var(--fundo); line-height: 1.55; }
+  h1, h2, h3 { color: var(--tinta); line-height: 1.15; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: var(--marca-escura); }
+  .caixa { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  nav.topo { position: sticky; top: 0; z-index: 5; background: rgba(15, 28, 46, 0.96); backdrop-filter: blur(6px); }
+  nav.topo .caixa { display: flex; align-items: center; gap: 22px; padding-top: 10px; padding-bottom: 10px; }
+  nav.topo .marca { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; white-space: nowrap; text-decoration: none; }
+  nav.topo .marca b { color: var(--chegada); }
+  nav.topo .itens { display: flex; gap: 18px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  nav.topo .itens::-webkit-scrollbar { display: none; }
+  nav.topo a.item { color: #cbd5e1; text-decoration: none; font-size: 14px; white-space: nowrap; padding: 6px 2px; }
+  nav.topo a.item:hover { color: #fff; }
+  @media (max-width: 640px) { nav.topo .caixa { flex-wrap: wrap; row-gap: 6px; } nav.topo .itens { flex-basis: 100%; } }
+
+  header.capa { background: var(--tinta); color: #cbd5e1; padding: 72px 0 84px; position: relative; overflow: hidden; }
+  header.capa::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(15, 159, 138, 0.35), transparent 70%); pointer-events: none; }
+  header.capa h1 { color: #fff; font-size: clamp(34px, 6vw, 60px); font-weight: 800; letter-spacing: -0.02em; max-width: 17ch; }
+  header.capa h1 em { font-style: normal; color: var(--chegada); }
+  header.capa .sub { font-size: clamp(17px, 2.2vw, 21px); margin-top: 20px; max-width: 60ch; }
+  .selo { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5eead4; margin-bottom: 18px; }
+  .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 44px; position: relative; z-index: 1; }
+  .numero { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; padding: 18px; }
+  .numero strong { display: block; color: #fff; font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .numero span { font-size: 14px; }
+
+  section { padding: 68px 0; scroll-margin-top: 64px; }
+  @media (max-width: 640px) { section { scroll-margin-top: 110px; } }
+  section.branca { background: #fff; }
+  .titulo-secao { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; letter-spacing: -0.01em; }
+  .olho { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--marca); margin-bottom: 10px; }
+  .intro { font-size: 18px; margin-top: 14px; max-width: 68ch; }
+
+  .grade { display: grid; gap: 16px; margin-top: 34px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+  .cartao { background: #fff; border: 1px solid var(--linha); border-radius: 18px; padding: 22px; }
+  section.branca .cartao { background: var(--fundo); border-color: transparent; }
+  .cartao h3 { font-size: 19px; margin-bottom: 8px; }
+  .cartao .quem { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); margin-bottom: 6px; }
+  .cartao ul { margin: 10px 0 0; padding-left: 18px; }
+  .cartao li { margin: 5px 0; }
+  .etiqueta { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
+  .pronto { background: var(--marca-fundo); color: var(--marca-escura); }
+  .validar { background: var(--alerta-fundo); color: var(--alerta); }
+  .breve { background: #e0e7ff; color: #3730a3; }
+
+  .fluxo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 12px; margin-top: 34px; counter-reset: passo; }
+  .passo { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 18px; counter-increment: passo; }
+  .passo::before { content: counter(passo); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--marca); color: #fff; font-weight: 700; margin-bottom: 10px; }
+  .passo.chave::before { background: var(--chegada); color: var(--tinta); }
+  .passo h3 { font-size: 16px; margin-bottom: 4px; }
+  .passo p { font-size: 14.5px; }
+
+  .destaque { background: var(--tinta); color: #cbd5e1; border-radius: 22px; padding: 30px; margin-top: 34px; }
+  .destaque h3 { color: #fff; font-size: 22px; margin-bottom: 8px; }
+  .destaque strong { color: var(--chegada); }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 26px; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--linha); }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); background: #f8fafc; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; color: var(--tinta); }
+  .rolagem { overflow-x: auto; }
+
+  .linha-tempo { margin-top: 34px; display: grid; gap: 14px; }
+  .fase { display: grid; grid-template-columns: 170px 1fr; gap: 18px; background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 20px; }
+  .fase .quando { font-weight: 700; color: var(--tinta); }
+  .fase.feita { border-left: 5px solid var(--marca); }
+  .fase.agora { border-left: 5px solid var(--chegada); }
+  .fase.proxima { border-left: 5px solid #6366f1; }
+  .fase h3 { font-size: 17px; margin-bottom: 4px; }
+  @media (max-width: 640px) { .fase { grid-template-columns: 1fr; gap: 6px; } }
+
+  .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 28px; margin-top: 34px; align-items: start; }
+  .celulares { display: flex; gap: 16px; justify-content: center; margin-top: 34px; flex-wrap: wrap; }
+  figure.tela { margin: 0; }
+  figure.tela button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  figure.tela img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linha); box-shadow: 0 12px 30px rgba(15, 28, 46, 0.12); background: #fff; }
+  figure.tela.celular { flex: 0 1 220px; min-width: 150px; }
+  figure.tela.celular img { border-radius: 26px; border: 7px solid var(--tinta); }
+  figure.tela figcaption { font-size: 14px; color: var(--suave); margin-top: 10px; }
+  figure.tela figcaption b { color: var(--tinta); display: block; font-size: 15px; }
+  .nota { font-size: 14px; color: var(--suave); margin-top: 22px; }
+
+  section.escura { background: var(--tinta); color: #cbd5e1; }
+  section.escura .titulo-secao { color: #fff; }
+  section.escura .olho { color: #5eead4; }
+  section.escura .cartao { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); color: #cbd5e1; }
+  section.escura .cartao h3 { color: #fff; }
+  section.escura .cartao .quem { color: var(--chegada); }
+
+  dialog.zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+  dialog.zoom::backdrop { background: rgba(15, 28, 46, 0.88); }
+  dialog.zoom img { display: block; max-width: 96vw; max-height: 86vh; border-radius: 12px; margin: 0 auto; }
+  dialog.zoom p { color: #fff; text-align: center; margin-top: 8px; font-size: 14px; }
+
+  footer { background: var(--tinta); color: #94a3b8; padding: 34px 0; font-size: 14px; }
+  footer b { color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="topo" aria-label="Seções">
+  <div class="caixa">
+    <a class="marca" href="#topo"><img src="logo.svg" width="28" height="28" alt="" /> Chego <b>Já</b></a>
+    <div class="itens">
+      <a class="item" href="#ideia">A ideia</a>
+      <a class="item" href="#quem">Para quem</a>
+      <a class="item" href="#telas">Telas</a>
+      <a class="item" href="#retirada">A retirada</a>
+      <a class="item" href="#seguranca">Segurança</a>
+      <a class="item" href="#pronto">O que está pronto</a>
+      <a class="item" href="#custos">Custos</a>
+      <a class="item" href="#caminho">Caminho</a>
+    </div>
+  </div>
+</nav>
+
+<header class="capa" id="topo">
+  <div class="caixa">
+    <span class="selo">Ave Labs · Chego Já · MVP em construção</span>
+    <h1>A saída da escola, <em>sem fila e sem dúvida</em>.</h1>
+    <p class="sub">O Chego Já troca a prancheta da portaria por um registro digital de entrada e saída. A família avisa que está chegando, a escola confere quem pode retirar a criança, e tudo fica registrado.</p>
+    <div class="numeros">
+      <div class="numero"><strong>98</strong><span>testes automáticos rodando a cada mudança</span></div>
+      <div class="numero"><strong>17</strong><span>testes só para garantir que uma escola nunca veja dados de outra</span></div>
+      <div class="numero"><strong>9</strong><span>decisões de arquitetura registradas por escrito</span></div>
+      <div class="numero"><strong>4</strong><span>telas, cada uma para quem a usa</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="ideia">
+  <div class="caixa">
+    <p class="olho">O problema</p>
+    <h2 class="titulo-secao">Na portaria, tudo depende da memória de alguém.</h2>
+    <p class="intro">Em muitas escolas infantis, a entrada e a saída ainda vão para uma prancheta. A fila anda devagar, não sobra histórico confiável, e o professor só fica sabendo que o responsável chegou quando alguém vai até a sala avisar.</p>
+    <div class="grade g3">
+      <div class="cartao"><h3>Quem pode levar a criança?</h3><p>Hoje quem confere é o porteiro, de cabeça ou numa lista em papel. No Chego Já, essa resposta vem do cadastro da escola: vínculo, autorização e dia da semana.</p></div>
+      <div class="cartao"><h3>Fila no portão</h3><p>Com o aviso de "estou chegando", a turma separa a criança antes. A família chega e a criança já está pronta.</p></div>
+      <div class="cartao"><h3>Histórico que vale</h3><p>Cada entrada e saída vira um registro que não pode ser apagado nem editado. Se alguém errar, a correção entra como um novo registro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="quem" class="branca">
+  <div class="caixa">
+    <p class="olho">Para quem</p>
+    <h2 class="titulo-secao">Quatro telas, cada uma para quem a usa.</h2>
+    <p class="intro">Não é um ERP escolar: não tem nota, financeiro nem agenda pedagógica. Ele faz uma coisa só, a passagem da criança pelo portão, e faz bem feito.</p>
+    <div class="grade g4">
+      <div class="cartao"><span class="etiqueta pronto">entrada pronta</span><p class="quem">Celular da família</p><h3>App do responsável</h3><ul><li>Primeiro acesso com código da escola</li><li>Botão "Estou chegando"</li><li>QR de identificação</li><li>Aviso de entrada e saída</li></ul></div>
+      <div class="cartao"><span class="etiqueta pronto">entrada pronta</span><p class="quem">Tablet ou PC no portão</p><h3>Painel da portaria</h3><ul><li>Registrar entrada e saída</li><li>Conferir quem pode retirar</li><li>Fila de quem está chegando</li></ul></div>
+      <div class="cartao"><span class="etiqueta breve">em breve</span><p class="quem">Tablet ou TV da sala</p><h3>Painel da turma</h3><ul><li>Ver quem está a caminho</li><li>Marcar "pronto para sair"</li><li>Só primeiro nome e inicial</li></ul></div>
+      <div class="cartao"><span class="etiqueta breve">em breve</span><p class="quem">Secretaria e direção</p><h3>Administração</h3><ul><li>Turmas, alunos e responsáveis</li><li>Quem pode retirar e quando</li><li>Histórico e relatórios</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="telas">
+  <div class="caixa">
+    <p class="olho">Telas reais</p>
+    <h2 class="titulo-secao">Funcionando hoje, no ambiente de demonstração.</h2>
+    <p class="intro">Os prints abaixo são do sistema rodando de verdade, com dados fictícios. A entrada da equipe e a da família já conversam com a API e com o banco. As áreas marcadas "em breve" são os próximos marcos.</p>
+
+    <h3 style="margin-top:40px;font-size:20px">Equipe da escola</h3>
+    <div class="galeria">
+      <figure class="tela"><button type="button" data-zoom><img src="telas/escola-entrar.jpg" alt="Tela de entrada da equipe da escola, com código da escola, usuário e senha" loading="lazy" width="800" height="500" /></button><figcaption><b>Entrar</b>Código da escola, usuário e senha. Senha errada e usuário inexistente recebem a mesma resposta.</figcaption></figure>
+      <figure class="tela"><button type="button" data-zoom><img src="telas/escola-trocar-senha.jpg" alt="Tela pedindo para criar uma senha nova no primeiro acesso" loading="lazy" width="800" height="500" /></button><figcaption><b>Senha provisória</b>Quem recebe uma senha da escola é obrigado a criar a sua antes de usar o sistema.</figcaption></figure>
+      <figure class="tela"><button type="button" data-zoom><img src="telas/escola-inicio.jpg" alt="Tela inicial da equipe mostrando a escola, o papel e as próximas áreas" loading="lazy" width="800" height="500" /></button><figcaption><b>Início</b>Cada funcionário vê só a escola em que entrou e o próprio papel.</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:48px;font-size:20px">Família, no celular</h3>
+    <div class="celulares">
+      <figure class="tela celular"><button type="button" data-zoom><img src="telas/familia-entrar.jpg" alt="Tela de entrada da família com e-mail e senha" loading="lazy" /></button><figcaption><b>Entrar</b>E-mail e senha.</figcaption></figure>
+      <figure class="tela celular"><button type="button" data-zoom><img src="telas/familia-primeiro-acesso.jpg" alt="Tela de primeiro acesso com código da escola, e-mail, senha e aceite dos termos" loading="lazy" /></button><figcaption><b>Primeiro acesso</b>O código da escola vale uma vez só e vence em 7 dias.</figcaption></figure>
+      <figure class="tela celular"><button type="button" data-zoom><img src="telas/familia-inicio.jpg" alt="Tela inicial da família com a escola e as próximas funções" loading="lazy" /></button><figcaption><b>Início</b>A escola aparece quando o vínculo com o aluno está ativo.</figcaption></figure>
+    </div>
+    <p class="nota">Clique numa tela para ampliar.</p>
+  </div>
+</section>
+
+<section id="retirada" class="branca">
+  <div class="caixa">
+    <p class="olho">Como vai funcionar</p>
+    <h2 class="titulo-secao">Do "estou chegando" ao portão.</h2>
+    <p class="intro">Este é o fluxo dos próximos marcos (portaria, turma e app da família). O banco de dados já foi desenhado para ele.</p>
+    <div class="fluxo">
+      <div class="passo"><h3>Estou chegando</h3><p>O responsável toca no botão pelo celular.</p></div>
+      <div class="passo"><h3>A turma se prepara</h3><p>O painel da sala mostra quem vem, e o professor marca "pronto para sair".</p></div>
+      <div class="passo"><h3>No portão</h3><p>A pessoa mostra o QR, que só serve para dizer quem ela é.</p></div>
+      <div class="passo chave"><h3>A escola decide</h3><p>O sistema confere o vínculo e as regras, e o porteiro confirma olhando para a pessoa.</p></div>
+      <div class="passo"><h3>Registro</h3><p>A saída é gravada com hora, quem retirou e quem confirmou.</p></div>
+      <div class="passo"><h3>Aviso</h3><p>A família recebe a confirmação no celular, sem dado pessoal na notificação.</p></div>
+    </div>
+    <div class="destaque">
+      <h3>O QR não autoriza retirada.</h3>
+      <p>Ele só identifica a pessoa. Quem autoriza é <strong>o vínculo cadastrado pela escola, as regras dela e a confirmação do porteiro</strong>. Um print do QR enviado por WhatsApp não tira ninguém da escola: o código muda a cada poucos minutos e vale uma vez só.</p>
+    </div>
+  </div>
+</section>
+
+<section id="seguranca" class="escura">
+  <div class="caixa">
+    <p class="olho">Segurança e LGPD</p>
+    <h2 class="titulo-secao">Dados de criança pedem cuidado em cada camada.</h2>
+    <div class="grade g3">
+      <div class="cartao"><p class="quem">Isolamento</p><h3>Uma escola nunca vê outra</h3><p>A API filtra por escola, o banco aplica uma segunda trava (RLS), e 17 testes automáticos tentam furar essa barreira. Quem não tem acesso recebe "não encontrado", sem saber que o dado existe.</p></div>
+      <div class="cartao"><p class="quem">Histórico</p><h3>Registros que não se apagam</h3><p>Movimentações e auditoria são imutáveis no próprio banco. Nem a aplicação consegue editar ou excluir.</p></div>
+      <div class="cartao"><p class="quem">Sem duplicidade</p><h3>Toque duplo não vira duas saídas</h3><p>Toda operação da portaria leva uma chave única. Internet instável ou clique repetido não geram registros duplicados.</p></div>
+      <div class="cartao"><p class="quem">Acesso</p><h3>Senhas e sessões</h3><p>Senhas guardadas com scrypt, bloqueio após tentativas erradas (que sobrevive a reinício), sessão em cookie protegido e encerramento imediato quando o funcionário é desligado.</p></div>
+      <div class="cartao"><p class="quem">Privacidade</p><h3>O mínimo em cada tela</h3><p>TVs e telas compartilhadas mostram só primeiro nome, inicial e turma. E-mails ficam cifrados no banco. Nada de dado pessoal em log ou notificação.</p></div>
+      <div class="cartao"><p class="quem">LGPD</p><h3>Papéis claros</h3><p>A escola é a controladora dos dados e a Ave Labs é a operadora. Dados mínimos, retenção definida e contrato de operador (art. 14).</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pronto">
+  <div class="caixa">
+    <p class="olho">Status em 29/11/2026</p>
+    <h2 class="titulo-secao">O que está feito, o que falta validar e o que vem.</h2>
+    <div class="grade g3">
+      <div class="cartao"><span class="etiqueta pronto">pronto e testado</span><h3>Fundação</h3><ul><li>Monorepo TypeScript, CI com varredura de segredos</li><li>Banco com isolamento por escola e registros imutáveis</li><li>Login da equipe, da família e da Ave Labs (com 2º fator)</li><li>Primeiro acesso por código, troca e redefinição de senha</li><li>Telas de entrada da escola e da família</li><li>Ambiente de demonstração na VPN</li></ul></div>
+      <div class="cartao"><span class="etiqueta validar">falta validar</span><h3>Antes do piloto</h3><ul><li>Nada foi testado em escola de verdade ainda</li><li>Termos de uso e contrato de operador (jurídico)</li><li>Homologação e produção na nuvem (São Paulo)</li><li>Domínio e alertas de orçamento</li></ul></div>
+      <div class="cartao"><span class="etiqueta breve">em breve</span><h3>Próximos marcos</h3><ul><li>Cadastros: turmas, alunos, responsáveis e autorizados</li><li>Portaria e painel da turma em tempo real</li><li>App da família: "Estou chegando", QR e avisos</li><li>Histórico e relatórios para a direção</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="custos" class="branca">
+  <div class="caixa">
+    <p class="olho">Custos</p>
+    <h2 class="titulo-secao">Infraestrutura barata para começar.</h2>
+    <p class="intro">Estimativas da Fase 1, antes de qualquer contratação. O volume de dados é pequeno: 2.000 alunos geram menos de 1 GB por ano. SMS fica fora do MVP por custo.</p>
+    <div class="rolagem">
+      <table>
+        <thead><tr><th>Cenário</th><th>Infraestrutura por mês (estimativa)</th></tr></thead>
+        <tbody>
+          <tr><td>1 escola, 100 alunos</td><td>~US$ 10–45</td></tr>
+          <tr><td>5 escolas, 500 alunos</td><td>~US$ 40–75</td></tr>
+          <tr><td>20 escolas, 2.000 alunos</td><td>~US$ 70–190</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="caminho">
+  <div class="caixa">
+    <p class="olho">Caminho</p>
+    <h2 class="titulo-secao">Até o piloto em uma escola.</h2>
+    <div class="linha-tempo">
+      <div class="fase feita"><p class="quando">Fase 1 · feita</p><div><h3>Auditoria e planejamento</h3><p>Três sistemas da Ave Labs auditados (CONTIGO, DiabetesIA e Ave Parking), arquitetura, modelo de dados, segurança, custos e backlog aprovados em 28/11/2026.</p></div></div>
+      <div class="fase agora"><p class="quando">Marco 0 · agora</p><div><h3>Fundação técnica</h3><p>Feito: base do código, banco, login completo e as primeiras telas. Falta: as regras de permissão em cada rota e a publicação em homologação.</p></div></div>
+      <div class="fase proxima"><p class="quando">Marco 1</p><div><h3>Cadastros da escola</h3><p>Turmas, alunos, responsáveis, autorizados e importação por planilha.</p></div></div>
+      <div class="fase proxima"><p class="quando">Marco 2</p><div><h3>Portaria e turma</h3><p>Entrada e saída, conferência de quem retira e painel da sala em tempo real.</p></div></div>
+      <div class="fase proxima"><p class="quando">Marco 3</p><div><h3>App da família</h3><p>"Estou chegando", QR dinâmico, avisos no celular e histórico.</p></div></div>
+      <div class="fase proxima"><p class="quando">Marcos 4 e 5</p><div><h3>Gestão e homologação</h3><p>Relatórios para a direção, testes em homologação e preparação do piloto.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="caixa">
+    <p><b>Chego Já</b> · um produto Ave Labs · apresentação do MVP, atualizada em 29/11/2026.</p>
+    <p style="margin-top:6px">As telas mostram dados fictícios. Nenhum dado de aluno real foi usado.</p>
+  </div>
+</footer>
+
+<dialog class="zoom" id="zoom" aria-label="Tela ampliada">
+  <img alt="" />
+  <p></p>
+</dialog>
+
+<script>
+  const zoom = document.getElementById('zoom');
+  const zoomImg = zoom.querySelector('img');
+  const zoomTxt = zoom.querySelector('p');
+  document.querySelectorAll('[data-zoom]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const img = botao.querySelector('img');
+      const legenda = botao.closest('figure').querySelector('figcaption b');
+      zoomImg.src = img.src;
+      zoomImg.alt = img.alt;
+      zoomTxt.textContent = legenda ? legenda.textContent + ' · toque para fechar' : 'Toque para fechar';
+      zoom.showModal();
+    });
+  });
+  zoom.addEventListener('click', () => zoom.close());
+</script>
+</body>
+</html>
