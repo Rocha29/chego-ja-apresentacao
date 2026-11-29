@@ -451,7 +451,7 @@
     <div class="etapa">
       <div class="etapa-texto">
         <span class="etapa-num futuro">+</span>
-        <p class="quem">Proposta · Marco 3</p>
+        <p class="quem">Decidido · Marco 3 · ADR 0012</p>
         <h3>"Hoje quem vai buscar é outra pessoa"</h3>
         <p>O responsável não manda o próprio QR para alguém. Ele <b>autoriza a pessoa</b>: nome, telefone, parentesco e validade (por exemplo, só hoje). A pessoa recebe um convite e passa a ter <b>o próprio QR</b>, que vale só dentro dessa autorização.</p>
         <p>A escola aprova (ou dispensa a aprovação, se quiser), e o porteiro vê "autorizado temporário · só hoje" e confere o documento.</p>
@@ -487,16 +487,16 @@
     <div class="resposta">
       <div class="cartao">
         <h3><span class="chip azul">fase 2</span> Geolocalização</h3>
-        <p>Hoje está <b>fora do MVP</b> (decisão D15 e ADR 0007). A proposta para a fase 2 do piloto:</p>
+        <p>Fora do MVP. <b>Decidido (ADR 0011):</b> entra na fase 2 do piloto, assim:</p>
         <ul>
           <li>opcional, com consentimento específico;</li>
           <li>usada só depois do toque em "Estou chegando", para estimar "chega em ~5 min";</li>
-          <li>em versão futura, pode avisar sozinha ao chegar perto, sempre com o responsável no controle;</li>
+          <li>aviso automático ao chegar perto só com o app aberto (PWA não roda em segundo plano);</li>
           <li>sem histórico de trajeto, com descarte em 24 h. A escola decide se liga.</li>
         </ul>
       </div>
       <div class="cartao">
-        <h3><span class="chip azul">Marco 3</span> Por que não um QR repassável</h3>
+        <h3><span class="chip azul">ADR 0012</span> Por que não um QR repassável</h3>
         <p>Um QR que qualquer um possa encaminhar viraria uma senha de retirada: quem tiver o print leva a criança. Por isso o desenho é <b>autorizar a pessoa</b>, e não repassar o código.</p>
         <ul>
           <li>a pessoa autorizada tem login e QR próprios;</li>
